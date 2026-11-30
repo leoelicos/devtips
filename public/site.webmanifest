@@ -1,0 +1,10 @@
+{
+  "name": "DevTips",
+  "short_name": "DevTips",
+  "description": "Practical advice from other developers.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f7f7f4",
+  "theme_color": "#0b6e4f",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

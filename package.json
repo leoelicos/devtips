@@ -1,29 +1,62 @@
 {
   "name": "devtips",
-  "version": "1.0.0",
-  "main": "server.js",
+  "version": "2.0.0",
+  "private": true,
+  "description": "DevTips: practical advice from other developers. Share a tip, browse by topic, send feedback, and see which form errors people hit. React Router + Postgres, accessible by default.",
   "license": "MIT",
-  "dependencies": {
-    "express": "^4.18.1",
-    "uuid": "^8.3.2"
-  },
-  "scripts": {
-    "start": "node server.js"
-  },
-  "description": "Node.js, Express.js, uuid",
-  "devDependencies": {},
+  "author": "Leo Wong <leoelicos@gmail.com>",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/leoelicos/devtips.git"
   },
-  "keywords": [
-    "express.js",
-    "node.js",
-    "uuid"
-  ],
-  "author": "Leo Wong",
-  "bugs": {
-    "url": "https://github.com/leoelicos/devtips/issues"
+  "type": "module",
+  "scripts": {
+    "dev": "react-router dev",
+    "build": "react-router build",
+    "start": "react-router-serve ./build/server/index.js",
+    "typecheck": "react-router typegen && tsc",
+    "lint": "oxlint",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "tsx scripts/migrate.ts",
+    "db:seed": "tsx scripts/seed.ts",
+    "check": "npm run typecheck && npm run lint && npm run format:check && npm test"
   },
-  "homepage": "https://github.com/leoelicos/devtips#readme"
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.0",
+    "@fontsource-variable/inter": "^5.2.0",
+    "@fontsource-variable/jetbrains-mono": "^5.2.0",
+    "@react-router/node": "^8.5.2",
+    "@react-router/serve": "^8.5.2",
+    "drizzle-orm": "^0.45.4",
+    "isbot": "^5.2.3",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router": "^8.5.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.0",
+    "@playwright/test": "^1.65.1",
+    "@react-router/dev": "^8.5.2",
+    "@types/node": "^24.19.2",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "drizzle-kit": "^0.31.11",
+    "oxfmt": "^0.80.0",
+    "oxlint": "^1.95.0",
+    "tsx": "^4.23.15",
+    "typescript": "~7.0.2",
+    "vite": "^8.3.8",
+    "vitest": "^5.1.1"
+  },
+  "engines": {
+    "node": "24.x"
+  }
 }
