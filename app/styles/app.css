@@ -299,15 +299,7 @@ svg {
 .hero {
   position: relative;
   padding-block: clamp(2rem, 6vw, 4.5rem) clamp(1.5rem, 4vw, 3rem);
-  background:
-    radial-gradient(
-      60rem 30rem at 15% -10%,
-      color-mix(in srgb, var(--brand) 14%, transparent),
-      transparent 70%
-    ),
-    linear-gradient(color-mix(in srgb, var(--line) 55%, transparent) 1px, transparent 1px) 0 0 /
-      100% 2rem;
-  background-blend-mode: normal;
+  background: var(--paper);
   border-block-end: 1px solid var(--line);
 }
 .hero__grid {
