@@ -1,0 +1,49 @@
+/* DevTips design tokens: editor-inspired neutrals, an emerald brand, an amber
+   "lightbulb" accent. Every text pair is checked in tests/unit/contrast.test.ts.
+   Keep the format `--name: light-dark(#light, #dark);` so the test can read it. */
+:root {
+  color-scheme: light dark;
+
+  --paper: light-dark(#f7f7f4, #0d1117);
+  --surface: light-dark(#ffffff, #161b22);
+  --surface-2: light-dark(#eeeee8, #1f2630);
+  --ink: light-dark(#16181d, #e9edf2);
+  --muted: light-dark(#4d535c, #a3acb8);
+  --line: light-dark(#dcdcd4, #2a313c);
+  --line-strong: light-dark(#767b84, #737c88);
+
+  --brand: light-dark(#0b6e4f, #4ade80);
+  --brand-strong: light-dark(#075940, #86efac);
+  --on-brand: light-dark(#ffffff, #0d1117);
+  --brand-soft: light-dark(#dff3ea, #10291f);
+  --accent: light-dark(#f5b301, #fbbf24);
+  --accent-ink: light-dark(#7a4f00, #fcd34d);
+  --focus: light-dark(#1d4ed8, #fbbf24);
+  --danger: light-dark(#b42318, #ff8a7a);
+  --danger-soft: light-dark(#fdecea, #3a1714);
+
+  --font-sans: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono:
+    'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  --step--1: clamp(0.84rem, 0.82rem + 0.1vw, 0.9rem);
+  --step-0: clamp(1rem, 0.97rem + 0.15vw, 1.0625rem);
+  --step-1: clamp(1.15rem, 1.08rem + 0.35vw, 1.35rem);
+  --step-2: clamp(1.4rem, 1.25rem + 0.8vw, 1.85rem);
+  --step-3: clamp(1.85rem, 1.4rem + 2.4vw, 3.4rem);
+
+  --gutter: clamp(1rem, 4vw, 2.5rem);
+  --maxw: 76rem;
+  --radius-s: 8px;
+  --radius-m: 14px;
+  --radius-l: 22px;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.05), 0 10px 30px -18px rgb(10 30 20 / 0.35);
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}

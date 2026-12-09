@@ -1,78 +1,95 @@
-# devtips
+# DevTips
 
-Node.js, Express.js, uuid
+**Practical advice from other developers.** Share a short tip, browse by topic, send private feedback, and see which form rules people trip over.
 
-![Node.js](https://img.shields.io/badge/16.15.0%20LTS-0?label=Node.js&style=for-the-badge&labelColor=white&color=black) ![Express.js](https://img.shields.io/badge/4.18.1-0?label=Express&style=for-the-badge&labelColor=white&color=black) ![uuid](https://img.shields.io/badge/8.3.2-0?label=uuid&style=for-the-badge&labelColor=white&color=black)
+**Live:** https://devtips-ten.vercel.app
 
-## Introduction
+![DevTips home at 1280px](docs/screenshots/home-1280.png)
 
-devtips builds on top of an application that allows users to give tips or suggestions, as well as leave feedback. The extension is that it has a wildcard route for serving up a 404 page, as well as a diagnostics route for logging usage statistics like failed form validation.
+## Why it exists
 
-The app uses `express.js` to coordinate the routes, and `uuid` to generate unique error ids. The app is deployed on Heroku.
+Good developer advice is scattered across threads, talks and code reviews. DevTips keeps the small, practical ideas in one place, with no sign-up:
 
-I made this app to learn about `Express` including `helpers`, `middleware`, the `public` folder, `routes`, and `server.js`.
+- **Share a tip** in seconds: your tip (15–400 characters), a topic, and your name. It shows up at the top of the board, highlighted.
+- **Browse** ten topics (UX, UI, Accessibility, CSS, JavaScript, TypeScript, Testing, Git, Performance, Career), search tips and names, and sort newest or oldest first.
+- **Link to any tip** with its own page, plus more tips on the same topic.
+- **Send feedback** (praise, idea, bug or complaint), with an optional email for a reply. Feedback is private: only counts are public.
+- **Diagnostics:** every rejected submission is logged with the rules it failed (never what was typed), so you can see which fields need clearer hints. This was the point of the 2022 original, and it's kept and expanded here.
 
-## Installation
+The original four tips and two diagnostics from 2022 are still in the seed data, along with a curated starter set.
 
-| Steps                | Details                                               |
-| -------------------- | ----------------------------------------------------- |
-| Install Node.js      | Download it at https://nodejs.org/en/                 |
-| Clone this repo      | ` git clone https://github.com/leoelicos/devtips.git` |
-| Install dependencies | ` npm install`                                        |
+## Accessible and responsive by default
 
-## Usage
+- WCAG 2.2 AA: axe-core checks every page, plus error and success states, in light and dark mode in CI. Every colour pair is unit-tested for contrast.
+- Works from 320px wide with no sideways scrolling. Touch targets are at least 24px, and most are 44px. WCAG 1.4.12 text spacing is tested.
+- GOV.UK-style error summary: focused, announced, and each error links to its field. Inline errors use `aria-describedby`, and what you typed is kept.
+- Skip link, focus moves to the heading on navigation, and success messages are announced and focused.
+- Progressive enhancement: sharing a tip and sending feedback work with JavaScript turned off.
+- Light, dark, or system theme, saved in a cookie so the page never flashes the wrong theme. Respects `prefers-reduced-motion` and Windows High Contrast.
 
-### Insomnia
+| 320px                                           | 1280px                                            |
+| ----------------------------------------------- | ------------------------------------------------- |
+| ![Home at 320px](docs/screenshots/home-320.png) | ![Home at 1280px](docs/screenshots/home-1280.png) |
 
-| Steps                                                  | Details                                                           |
-| ------------------------------------------------------ | ----------------------------------------------------------------- |
-| Start the server from command line                     | `npm start`                                                       |
-| Go to the root                                         | GET `localhost:3001`                                              |
-| Try to add a Tip but with an error                     | Tip: "Use kebab-case for CSS!" User: "Leo"                        |
-| Note the alert that it is invalid                      | `Invalid username! Min. 4 characters`                             |
-| …or another kind of error                              | `Tip must be at least 15 characters`                              |
-| Click OK                                               |                                                                   |
-| See these diagnostic logs in Insomnia                  | GET `localhost:3001/api/diagnostics` in `Insomnia` or a browser   |
-| Test the wildcard route with a page that doesn't exist | GET `https://dvtps.herokuapp.com/test` in `Insomnia` or a browser |
+## Stack
 
-### Heroku Deployment
+| Layer   | Choice                                                                      |
+| ------- | --------------------------------------------------------------------------- |
+| App     | React Router 8 (framework mode, SSR) + React 19 + strict TypeScript         |
+| Data    | Postgres via Drizzle ORM: Neon in production, PGlite (WASM) everywhere else |
+| Style   | Plain CSS with design tokens, Inter + JetBrains Mono                        |
+| Tests   | Vitest (unit, against real PGlite) + Playwright + axe-core                  |
+| Quality | oxlint, oxfmt, GitHub Actions                                               |
+| Hosting | Vercel (functions in `syd1`) + Neon free tier (AWS Sydney)                  |
 
-| Steps                                                  | Details                                     |
-| ------------------------------------------------------ | ------------------------------------------- |
-| Go to the root                                         | https://dvtps.herokuapp.com/                |
-| Try to add a Tip but with an error                     | Tip: "Use kebab-case for CSS!" User: "Leo"  |
-| Note the alert that it is invalid                      | `Invalid username! Min. 4 characters`       |
-| …or another kind of error                              | `Tip must be at least 15 characters`        |
-| Click OK                                               |                                             |
-| See these diagnostic logs                              | https://dvtps.herokuapp.com/api/diagnostics |
-| Test the wildcard route - something that doesn't exist | https://dvtps.herokuapp.com/test            |
+The 2022 original was Express with static HTML and JSON files on disk, hosted on Heroku (now gone).
 
-## Video Demo
+## Run it
 
-https://user-images.githubusercontent.com/99461390/170290283-a197c255-1c7b-4c4a-95f6-b4dba9ef8e82.mp4
+```sh
+npm install
+npm run dev          # http://localhost:6263
+```
 
----
+No database needed: without `DATABASE_URL` the server boots an in-memory Postgres (PGlite), runs the migrations, and seeds the starter tips. Set `PGLITE_DIR=.data/pglite` in `.env` to keep data between restarts, or `DATABASE_URL` to use a real Postgres (see `.env.example`).
 
-## Screenshots
+```sh
+npm run check        # typecheck + lint + format + unit tests
+npm run test:e2e     # build, serve on :6262 with the demo DB, run Playwright + axe
+npm run db:generate  # after editing app/lib/schema.ts
+npm run db:migrate   # apply migrations to DATABASE_URL (also happens automatically on boot)
+```
 
-### Screenshot: Insomnia diagnostics
+## API
 
-![Insomnia diagnostics](https://user-images.githubusercontent.com/99461390/170288512-d3969299-7829-400f-944e-787e7caf5cce.jpg)
+All JSON, no auth. Field names from the 2022 API (`tip`, `tip_id`, `error_id`, `time`, `feedbackType`, `feedback`) still work.
 
-### Screenshot: Heroku testing - bad username
+| Method | Path               | Body / query                                     | Notes                                         |
+| ------ | ------------------ | ------------------------------------------------ | --------------------------------------------- |
+| GET    | `/api/health`      |                                                  | `{ ok, database: "postgres" \| "demo" }`      |
+| GET    | `/api/tips`        | `?q=&topic=ux&sort=new\|old&limit=50`            | `{ total, tips }`                             |
+| POST   | `/api/tips`        | `{ "username", "topic", "tip" }`                 | 201, 422 with `errors` + `error_id`, 409 dupe |
+| GET    | `/api/tips/:id`    |                                                  | one tip, or 404                               |
+| GET    | `/api/feedback`    |                                                  | counts only: `{ total, byKind }`              |
+| POST   | `/api/feedback`    | `{ "kind", "message", "email"? }`                | 201, or 422 with `errors` + `error_id`        |
+| GET    | `/api/diagnostics` | `?limit=100`                                     | `[{ error_id, form, time, errors }]`          |
+| POST   | `/api/diagnostics` | `{ "isValid": false, "errors": { field: msg } }` | 201 logged (the original contract)            |
 
-![Heroku testing - bad username](https://user-images.githubusercontent.com/99461390/170288533-c910593c-26b5-41a6-8b28-eb937c316cf0.jpg) ![Heroku testing - alert](https://user-images.githubusercontent.com/99461390/170288546-8ec84157-dd59-4eab-9935-8edceab217d9.jpg)
+## Deploy
 
-### Screenshot: Heroku diagnostics
+The `devtips` Vercel project is connected to this repo: `main` deploys to production, and every PR gets a preview. Vercel detects React Router automatically, and `vercel.json` pins functions to Sydney (`syd1`), next to the free Neon project `devtips` (AWS `ap-southeast-2`).
 
-![Heroku diagnostics](https://user-images.githubusercontent.com/99461390/170288554-ef91fc1e-2090-4759-9c14-f7b64a02fd65.jpg)
+| Environment | `DATABASE_URL`                      |
+| ----------- | ----------------------------------- |
+| Production  | Neon `devtips`, pooled, sensitive   |
+| Preview     | unset: demo mode (in-memory PGlite) |
 
-## Credits
+On its first request each server instance runs `bootstrapDatabase`. Inside one transaction holding a Postgres advisory lock, it applies pending migrations and seeds an empty database, so a fresh database or a new migration needs no manual step. Previews deliberately run in demo mode so test data never touches production.
 
-- BCS Resources
+## Project layout
+
+See [AGENTS.md](AGENTS.md) for the repo map and contribution rules.
 
 ## License
 
-&copy; Leo Wong <leoelicos@gmail.com>
-
-Licensed under the [MIT License](./LICENSE).
+© Leo Wong. Licensed under the [MIT License](./LICENSE).
