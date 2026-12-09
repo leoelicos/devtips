@@ -2,7 +2,7 @@
 
 **Practical advice from other developers.** Share a short tip, browse by topic, send private feedback, and see which form rules people trip over.
 
-**Live:** LIVE_URL
+**Live:** https://devtips-ten.vercel.app
 
 ![DevTips home at 1280px](docs/screenshots/home-1280.png)
 
